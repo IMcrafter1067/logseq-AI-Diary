@@ -27,6 +27,7 @@
             [frontend.handler.plugin-config :as plugin-config-handler]
             [frontend.handler.repo :as repo-handler]
             [frontend.handler.repo-config :as repo-config-handler]
+            [frontend.handler.summary :as summary-handler]
             [frontend.handler.ui :as ui-handler]
             [frontend.handler.user :as user-handler]
             [frontend.idb :as idb]
@@ -126,7 +127,8 @@
   (state/set-component! :block/asset-cp block/asset-cp)
   (state/set-component! :editor/box editor/box)
   (state/set-component! :selection/context-menu cp-content/custom-context-menu-content)
-  (command-palette/register-global-shortcut-commands))
+  (command-palette/register-global-shortcut-commands)
+  (summary-handler/register-commands))
 
 (defn- get-system-info
   []
